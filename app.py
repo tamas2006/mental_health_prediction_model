@@ -5,7 +5,7 @@ import os
 
 app = Flask(__name__)
 
-# Load your model
+# Load  model
 model = joblib.load('mental_health_model.pkl')
 
 @app.route('/', methods=['GET'])
@@ -22,7 +22,7 @@ def dashboard():
     
     if request.method == 'POST':
         try:
-            # 1. Capture data from form
+            # 1. Capture data from 
             captured_data = {
                 'age': int(request.form.get('age', 25)),
                 'sleep_hours': float(request.form.get('sleep_hours', 7.0)),
