@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health AI Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Magic UI CSS -->
+    <link rel="stylesheet" href="https://cdn.magicui.design/styles.css">
+    <script src="https://cdn.magicui.design/components.js"></script>
+</head>
+<body class="min-h-screen p-4 md:p-12" style="background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.35), transparent 30%), radial-gradient(circle at top right, rgba(168, 85, 247, 0.32), transparent 35%), linear-gradient(135deg, #050816 0%, #0b1026 35%, #111827 70%, #1f1b3a 100%);">
+
+    <div class="max-w-4xl mx-auto bg-black/80 backdrop-blur-lg p-6 md:p-10 rounded-3xl shadow-2xl border border-white/10">
+        <header class="mb-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-medium tracking-[0.02em] text-white mb-2" style="font-family: 'Manrope', sans-serif;">Mental Health AI</h1>
+            <p class="text-slate-300">Enter your lifestyle data to receive a clinical lifestyle analysis.</p>
+        </header>
+
+        <form method="POST" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="md:col-span-3 bg-white/10 p-4 rounded-lg font-bold text-white border border-white/10 reveal-item" style="animation-delay: 0.1s;">1. Basic Information</div>
+    <div class="group reveal-item" style="animation-delay: 0.2s;">
+        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Age</label>
+        <input type="number" name="age" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-slate-500 focus:border-blue-500 focus:bg-white/10 transition" value="{{ form_data.age if form_data else 25 }}" placeholder="25">
+    </div>
+    <div class="group reveal-item" style="animation-delay: 0.25s;">
+        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Gender</label>
+        <select name="gender" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white focus:border-blue-500 focus:bg-white/10 transition">
+            <option value="Male" class="bg-slate-900">Male</option>
+            <option value="Female" class="bg-slate-900">Female</option>
+            <option value="Non-binary" class="bg-slate-900">Non-binary</option>
+        </select>
+    </div>
+    <div class="group reveal-item" style="animation-delay: 0.3s;">
+        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Occupation</label>
+        <select name="occupation" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white focus:border-blue-500 focus:bg-white/10 transition">
+            <option value="Student" class="bg-slate-900">Student</option>
+            <option value="Professional" class="bg-slate-900">Working Professional</option>
+        </select>
+    </div>
+
+    <div class="md:col-span-3 bg-white/10 p-4 rounded-lg font-bold text-white border border-white/10 mt-4 reveal-item" style="animation-delay: 0.4s;">2. Lifestyle Metrics</div>
+    <div class="group reveal-item" style="animation-delay: 0.5s;">
+        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Sleep (Hours)</label>
+        <input type="number" name="sleep_hours" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-slate-500 focus:border-purple-500 focus:bg-white/10 transition" value="{{ form_data.sleep_hours if form_data else 7 }}" placeholder="7">
+    </div>
+    <div class="group reveal-item" style="animation-delay: 0.55s;">
+        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Sleep Quality (1-10)</label>
+        <input type="number" name="sleep_quality" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-slate-500 focus:border-purple-500 focus:bg-white/10 transition" value="{{ form_data.sleep_quality if form_data else 5 }}" placeholder="5">
+    </div>
+    <div class="group reveal-item" style="animation-delay: 0.6s;">
+        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Activity (Days/Week)</label>
+        <input type="number" name="physical_activity_days" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-slate-500 focus:border-purple-500 focus:bg-white/10 transition" value="{{ form_data.physical_activity_days if form_data else 3 }}" placeholder="3">
+    </div>
+
+
+    <div class="md:col-span-3 bg-white/10 p-4 rounded-lg font-bold text-white border border-white/10 mt-4 reveal-item" style="animation-delay: 0.7s;">3. Mental Health Matrices (Scale 1-10)</div>
+    <div class="group reveal-item" style="animation-delay: 0.8s;">
+        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Stress Level</label>
+        <input type="number" name="stress_level" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-slate-500 focus:border-pink-500 focus:bg-white/10 transition" value="{{ form_data.stress_level if form_data else 5 }}" placeholder="5">
+    </div>
+    <div class="group reveal-item" style="animation-delay: 0.85s;">
+        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Anxiety Score</label>
+        <input type="number" name="anxiety_score" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-slate-500 focus:border-pink-500 focus:bg-white/10 transition" value="{{ form_data.anxiety_score if form_data else 5 }}" placeholder="5">
+    </div>
+    <div class="group reveal-item" style="animation-delay: 0.9s;">
+        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Depression Score</label>
+        <input type="number" name="depression_score" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-slate-500 focus:border-pink-500 focus:bg-white/10 transition" value="{{ form_data.depression_score if form_data else 5 }}" placeholder="5">
+    </div>
+    <div class="group reveal-item" style="animation-delay: 0.95s;">
+        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Academic Pressure</label>
+        <input type="number" name="academic_work_pressure" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-slate-500 focus:border-pink-500 focus:bg-white/10 transition" value="{{ form_data.academic_work_pressure if form_data else 5 }}" placeholder="5">
+    </div>
+    <div class="group reveal-item" style="animation-delay: 1s;">
+        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Concentration Level</label>
+        <input type="number" name="concentration_level" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-slate-500 focus:border-pink-500 focus:bg-white/10 transition" value="{{ form_data.concentration_level if form_data else 5 }}" placeholder="5">
+    </div>
+    <div class="group reveal-item" style="animation-delay: 1.05s;">
+        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Social Support</label>
+        <input type="number" name="social_support" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-slate-500 focus:border-pink-500 focus:bg-white/10 transition" value="{{ form_data.social_support if form_data else 5 }}" placeholder="5">
+    </div>
+
+    <button type="submit" class="md:col-span-3 bg-white text-black font-bold py-4 rounded-lg hover:shadow-lg hover:shadow-white/20 transition transform hover:scale-105 reveal-item" style="animation-delay: 1.15s;">RUN CLINICAL ANALYSIS</button>
+</form>
+
+        {% if diagnosis %}
+<div id="result" class="mt-10 p-8 bg-black/80 backdrop-blur-lg rounded-3xl border border-white/10 shadow-2xl animate-fade-in">
+    <h2 class="text-xs font-bold text-slate-300 uppercase tracking-widest mb-6 reveal-item" style="animation-delay: 1.3s;">Clinical Analysis Results</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 bg-gradient-to-br from-blue-500/20 to-blue-600/20 rounded-2xl border border-blue-500/30 backdrop-blur reveal-item" style="animation-delay: 1.4s;">
+            <p class="text-xs font-bold text-blue-300 uppercase">Primary Diagnosis</p>
+            <p class="text-2xl font-bold text-white mt-2">{{ diagnosis }}</p>
+        </div>
+        
+        <div class="p-6 bg-gradient-to-br from-amber-500/20 to-amber-600/20 rounded-2xl border border-amber-500/30 backdrop-blur reveal-item" style="animation-delay: 1.5s;">
+            <p class="text-xs font-bold text-amber-300 uppercase">Severity Level</p>
+            <p class="text-2xl font-bold text-white mt-2">{{ severity }}</p>
+        </div>
+    </div>
+    
+    <div class="mt-6 p-6 bg-gradient-to-br from-slate-500/10 to-slate-600/10 rounded-2xl border border-slate-500/30 backdrop-blur reveal-item" style="animation-delay: 1.6s;">
+        <p class="text-xs font-bold text-slate-300 uppercase">Recommended Action & Treatment</p>
+        <p class="text-lg text-slate-100 mt-3 leading-relaxed">{{ cure }}</p>
+    </div>
+
+    <div class="mt-6 p-6 bg-white/5 bg-clip-padding rounded-3xl border border-slate-500/20 shadow-lg backdrop-blur-sm reveal-item" style="animation-delay: 1.7s;">
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400 mb-4">Connect with me</p>
+        <div class="flex flex-wrap gap-4 items-center">
+            <a id="social-link-1" href="https://www.linkedin.com/in/tamas-ingle-52a708327/" class="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-slate-900/70 text-white transition hover:bg-blue-500/90" title="LinkedIn">
+                <span class="sr-only">LinkedIn</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-5 w-5 fill-current"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8.5h5V24H0V8.5zm7.5 0h4.8v2.16h.07c.67-1.28 2.3-2.63 4.73-2.63 5.06 0 6 3.33 6 7.66V24h-5V15.9c0-1.94-.03-4.44-2.7-4.44-2.7 0-3.11 2.1-3.11 4.27V24h-5V8.5z"/></svg>
+            </a>
+            <a id="social-link-2" href="https://github.com/tamas2006" class="inline-flex items-center justify-center h-15 w-15 rounded-4x2 bg-slate-900/70 text-white transition hover:bg-purple-500/90" title="GitHub">
+                <span class="sr-only">GitHub</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet" class="h-6 w-6 fill-current">
+                    <path fill-rule="evenodd" d="m26.73,47.67c0,1.1-.01,2.3-.01,3.4,0,.26-.13.51-.34.67-.21.16-.49.2-.74.13-8.4-2.7-14.49-10.58-14.49-19.87,0-11.51,9.34-20.85,20.85-20.85s20.85,9.34,20.85,20.85c0,9.28-6.08,17.15-14.46,19.85-.25.08-.53.03-.74-.13-.21-.16-.34-.4-.34-.67-.02-2.45-.03-5.34-.03-6.65s-1.28-2.39-1.28-2.39c0,0,9.45-1.16,9.45-9.34,0-5.19-2.06-6.94-2.06-6.94.44-1.86.38-3.63-.1-5.31-.07-.24-.31-.4-.56-.38-2.01.18-3.85.91-5.52,2.24,0,0-2.95-.81-5.2-.81h0c-2.25,0-5.2.81-5.2.81-1.67-1.32-3.52-2.06-5.52-2.24-.25-.02-.49.14-.56.38-.48,1.68-.54,3.45-.11,5.31,0,0-2.05,1.75-2.05,6.94,0,8.18,9.45,9.34,9.45,9.34,0,0-1.28,1.08-1.28,2.39v.3c-.72.26-1.7.5-2.8.43-2.99-.2-3.39-3.42-4.62-3.94-.9-.38-1.78-.43-2.45-.37-.2.02-.36.16-.41.35-.05.19.02.39.18.51.81.55,1.89,1.33,2.19,1.9.81,1.52,2.06,3.93,3.67,4.19,1.96.32,3.36.13,4.25-.12h0Z"/>
+                </svg>
+            </a>
+            <a id="social-link-3" href="https://www.instagram.com/tamas_ai/" class="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-slate-900/70 text-white transition hover:bg-cyan-500/90" title="Instagram">
+                <span class="sr-only">Instagram</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-5 w-5 fill-current"><path d="M7.75 2h8.5C19.55 2 22 4.45 22 7.75v8.5C22 19.55 19.55 22 16.25 22h-8.5C4.45 22 2 19.55 2 16.25v-8.5C2 4.45 4.45 2 7.75 2zm0 1.5C5.02 3.5 3.5 5.02 3.5 7.75v8.5c0 2.73 1.52 4.25 4.25 4.25h8.5c2.73 0 4.25-1.52 4.25-4.25v-8.5c0-2.73-1.52-4.25-4.25-4.25h-8.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 1.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zm5.5-.75a1 1 0 110 2 1 1 0 010-2z"/></svg>
+            </a>
+        </div>
+         
+    </div>
+</div>
+{% endif %}
+    </div>
+
+    <style>
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+        }
+        
+        /* Magic UI effects */
+        .group input, .group select {
+            transition: all 0.3s ease;
+        }
+        
+        .group:hover input, .group:hover select {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+    </style>
+
+    <script>
+        // Smooth scroll to results
+        const resultDiv = document.getElementById('result');
+        if (resultDiv) {
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Add input animations
+        document.querySelectorAll('input, select').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+            });
+        });
+    </script>
+</body>
+</html>
